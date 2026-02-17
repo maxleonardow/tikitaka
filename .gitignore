@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/public/
+backend/tikitaka.db
+backend/tikitaka.db-wal
+backend/tikitaka.db-shm
+backend/data/
+.env
+.DS_Store

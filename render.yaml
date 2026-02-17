@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tikitaka
+    runtime: node
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build && mkdir -p ../backend/public && cp -r dist/* ../backend/public/ && cd ../backend && npm install
+    startCommand: cd backend && node start.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
