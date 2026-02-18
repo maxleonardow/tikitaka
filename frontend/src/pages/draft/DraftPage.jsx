@@ -5,6 +5,7 @@ import TeamsSearchPage from './TeamsSearchPage';
 const TABS = [
   { key: 'players', label: 'Jugadores' },
   { key: 'teams', label: 'Equipos' },
+  { key: 'ranking', label: 'Ranking' },
 ];
 
 export default function DraftPage() {
@@ -12,18 +13,16 @@ export default function DraftPage() {
 
   return (
     <div className="p-4">
-      <h2 className="text-xl font-bold text-gray-800 mb-4">Explorar</h2>
-
       {/* Tab bar */}
-      <div className="flex bg-gray-100 rounded-lg p-1 mb-4">
+      <div className="flex bg-gray-100 rounded-xl p-1 mb-5">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex-1 text-sm font-medium py-2 rounded-md transition ${
+            className={`flex-1 text-sm font-semibold py-2.5 rounded-lg transition-all duration-200 ${
               activeTab === tab.key
                 ? 'bg-white text-[#0E8828] shadow-sm'
-                : 'text-gray-500 hover:text-gray-700'
+                : 'text-gray-400 hover:text-gray-600'
             }`}
           >
             {tab.label}
@@ -31,7 +30,10 @@ export default function DraftPage() {
         ))}
       </div>
 
-      {activeTab === 'players' ? <PlayersSearchPage /> : <TeamsSearchPage />}
+      {/* Tab content */}
+      {activeTab === 'players' && <PlayersSearchPage />}
+      {activeTab === 'teams' && <TeamsSearchPage />}
+      {activeTab === 'ranking' && <PlayersSearchPage isRanking />}
     </div>
   );
 }
